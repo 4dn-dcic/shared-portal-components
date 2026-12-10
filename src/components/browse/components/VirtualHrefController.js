@@ -6,7 +6,7 @@ import queryString from 'query-string';
 import * as analytics from './../../util/analytics';
 import { load as ajaxLoad } from './../../util/ajax';
 import { navigate as globalNavigate } from './../../util/navigate';
-import { getTermFacetStatus } from './../../util/search-filters';
+import { getTermFacetStatus, normalizeQueryValuesForStringify } from './../../util/search-filters';
 import { patchedConsoleInstance as console } from './../../util/patched-console';
 import { generateNextHref } from './FacetList';
 
@@ -151,11 +151,11 @@ export class VirtualHrefController extends React.PureComponent {
                 virtualCompoundFilterSet = {
                     // queryString.stringify will convert spaces into %20, but we expect "+" to be used
                     // for spaces in search hrefs, so overwrite after each time that stringify is used on URL params.
-                    "global_flags": queryString.stringify(globalFlagsParams).replaceAll("%20", "+"),
+                    "global_flags": queryString.stringify(normalizeQueryValuesForStringify(globalFlagsParams)).replaceAll("%20", "+"),
                     "search_type": searchType,
                     "filter_blocks": [{
                         "flags_applied": [],
-                        "query": queryString.stringify(filterBlockParams).replaceAll("%20", "+")
+                        "query": queryString.stringify(normalizeQueryValuesForStringify(filterBlockParams)).replaceAll("%20", "+")
                     }]
                 };
             }
